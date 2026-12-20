@@ -67,6 +67,7 @@ a:hover { color: var(--accent-dark); }
 .site-header__bar { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--font-head); font-weight: 700; font-size: 19px; letter-spacing: -0.01em; }
 .brand span { font-weight: 500; color: var(--muted); }
+.brand__logo { width: 44px; height: 44px; border-radius: 50%; flex: none; }
 .nav { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
 .nav a { color: var(--body); text-decoration: none; }
 .nav a:hover { color: var(--ink); }
@@ -198,6 +199,7 @@ a:hover { color: var(--accent-dark); }
 @media (max-width: 480px) {
   .site-header__bar { gap: 12px; }
   .brand { font-size: 16px; gap: 8px; }
+  .brand__logo { width: 36px; height: 36px; }
   .header-actions .btn--sm { padding: 0 14px; font-size: 13px; }
   .hero__lead { font-size: 17px; }
   .hero-anim { aspect-ratio: 1 / 1; }

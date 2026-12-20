@@ -17,7 +17,7 @@ index.html                 The page: 10 sections in PRD order
 assets/css/site.css        Design tokens, layout, components, responsive rules
 assets/js/hero-engine.js   Hero animation drawing engine (canvas 2D) and colour themes
 assets/js/site.js          Mobile menu, hero animation controls, enquiry form states
-assets/img/                Mock illustrations and placeholder logos (SVG)
+assets/img/                Brand logo (PNG), mock illustrations and placeholder client logos (SVG)
 ```
 
 Section order and anchors: Header, Hero (`#top`), About & Process (`#about`), Services & Solutions (`#services`), Products & Filtration (`#products`), Industries Served (`#industries`), Why blooMoon (`#why`), Projects, Logos & Testimonials (`#projects`), Contact & Enquiry (`#contact`), Footer.
@@ -46,7 +46,8 @@ Everything in `[SQUARE BRACKETS]` on the page is waiting on client confirmation 
 
 Also to do:
 
-- **Images:** every file in `assets/img/` is a mock illustration or a neutral placeholder logo. Replace them with real catalogue and installation photos, keeping the same file names or updating the `src` in `index.html`. Product images are 4:3, project images 16:10.
+- **Logo:** `assets/img/logo.png` was cropped from a low-resolution image. Replace it with the vector or high-resolution logo when the client supplies one.
+- **Images:** apart from the brand logo, every file in `assets/img/` is a mock illustration or a neutral placeholder logo. Replace them with real catalogue and installation photos, keeping the same file names or updating the `src` in `index.html`. Product images are 4:3, project images 16:10.
 - **Enquiry form:** validation and the success state work in the browser, but nothing is sent. Add the POST to your endpoint at the `TODO` in `assets/js/site.js`.
 - **Catalogue:** the "Request the catalogue" link points to the contact section until the approved PDF is available.
 
