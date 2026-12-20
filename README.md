@@ -1,6 +1,6 @@
 # blooMoon water tec website
 
-Single-page corporate homepage for blooMoon water tec, built from PRD v1.0 (18 Dec 2026). This is the scroll-driven parallax version in the brand colours. The first version (looping hero animation) is in the history at commit `bb0a55d`. It is a static site: plain HTML, CSS and JavaScript with no build step.
+Single-page corporate homepage for blooMoon water tec, built from PRD v1.0 (18 Dec 2026). Two versions are kept for the client demo: `main` is the corporate layout with the looping hero animation, and this branch (`parallax`) is the scroll-driven version in the brand colours. It is a static site: plain HTML, CSS and JavaScript with no build step.
 
 ## Run it
 
