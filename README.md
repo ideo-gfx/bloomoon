@@ -1,6 +1,6 @@
 # blooMoon water tec website
 
-Single-page corporate homepage for blooMoon water tec, built from PRD v1.0 (18 Dec 2026). This is the scroll-driven parallax version in the brand colours. The first version (looping hero animation) is in the history at commit `bb0a55d`. It is a static site: plain HTML, CSS and JavaScript with no build step.
+Single-page corporate homepage for blooMoon water tec, built from PRD v1.0 (18 Dec 2026). It is a static site: plain HTML, CSS and JavaScript with no build step.
 
 ## Run it
 
@@ -13,36 +13,25 @@ npx http-server .
 ## Structure
 
 ```
-index.html                 The page: 10 sections in PRD order, each one a chapter of the water journey
-assets/css/parallax.css    Brand tokens, chapters, glass panels, responsive rules
-assets/js/scene.js         The scroll-driven scene (canvas 2D) and the page chrome that follows it
-assets/js/site.js          Mobile menu, panel reveals, enquiry form states
+index.html                 The page: 10 sections in PRD order
+assets/css/site.css        Design tokens, layout, components, responsive rules
+assets/js/hero-engine.js   Hero animation drawing engine (canvas 2D) and colour themes
+assets/js/site.js          Mobile menu, hero animation controls, enquiry form states
 assets/img/                Brand logo (PNG), mock illustrations and placeholder client logos (SVG)
 ```
 
 Section order and anchors: Header, Hero (`#top`), About & Process (`#about`), Services & Solutions (`#services`), Products & Filtration (`#products`), Industries Served (`#industries`), Why blooMoon (`#why`), Projects, Logos & Testimonials (`#projects`), Contact & Enquiry (`#contact`), Footer.
 
-## Scroll journey
+## Hero animation
 
-One fixed canvas sits behind the page. Scrolling moves a camera down the treatment line, and each chapter holds the camera on its stage while its content scrolls past:
+A 27 second loop drawn live on a canvas: a drone view approaches the rooftop tank, moves inside, follows water through sediment, carbon, RO and UV stages to a clean water tank, then opens back onto the skyline.
 
-| Chapter | Stage shown | What moves with the scroll |
-| --- | --- | --- |
-| Hero | Rooftop tank under a blue moon | Skyline layers drift at different speeds |
-| About & Process | Raw water test | Scan line sweeps, readout bars fill |
-| Services | Sediment filter | Settled layer builds on the sand bed |
-| Products | Activated carbon | Adsorption front moves down the bed |
-| Industries | RO membrane | Pressure gauge rises, salts leave by the reject line |
-| Why blooMoon | UV | Lamp brightens, then the page turns from dark to light |
-| Projects | Clean water storage | Tank fills |
-| Contact | Your tap | Glass fills |
+- Visitors can drag sideways to scrub, move the pointer to look around, jump to a stage with the dots, or pause.
+- It stops when off screen and holds a still frame for visitors who have reduced motion turned on.
+- Change the look with `data-look` on the `.hero-anim` element in `index.html`: `Blueprint` (default), `Aqua` or `Night`.
+- Stage captions live in the `STAGES` list at the top of `assets/js/site.js`.
 
-- Background glows, the grid, bubbles and foreground drops move at different speeds for depth; the pointer adds a small look-around on desktop.
-- Each chapter is marked with `data-stage` and `data-side` (which side the stage sits on). `scene.js` reads the chapter positions, so adding copy or cards needs no change to the script.
-- On phones the stage shows in the gap above each panel, then the panel scrolls over it.
-- Visitors with reduced motion turned on get the same stages without the drifting, flow and easing.
-- The four stages are a typical RO line. Confirm with blooMoon that they match their systems before go-live.
-- The mock product drawings are colour-flipped in CSS for the dark chapters (`.products img` filter). Remove that rule when real photos arrive.
+The four stages show a typical RO treatment line. Confirm with the client that they match their systems before go-live.
 
 ## Before go-live
 
