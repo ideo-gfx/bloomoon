@@ -40,7 +40,7 @@ The four stages show a typical RO treatment line. Confirm with the client that t
 Everything in `[SQUARE BRACKETS]` on the page is waiting on client confirmation (PRD section 04):
 
 - Official phone, WhatsApp, email, office address and enquiry recipient. Contact links are marked with `data-contact="phone|whatsapp|email"` and currently point to `#contact`; replace them with `tel:`, `https://wa.me/` and `mailto:` links.
-- Year established and approved company copy.
+- About copy: the About section uses the client's own text (received 21 Dec 2026: founded 2007, services throughout Kerala). To confirm with the client: it says "new organization" alongside "founded in 2007", and the rest of the page still says Pan-India / across India.
 - Catalogue specs: Solar Water Heater warranty and pressure, FRP / bM Wreck claims, RO range (100 to 10,000 LPH), product configurations.
 - Client permissions and logos (Garden Foods, Trivandrum; Park Residency, Aluva) and the updated client list.
 - Eligible 24h cities and final 48h India-wide SLA wording.

@@ -111,7 +111,8 @@ a:hover { color: var(--accent-dark); }
 .step__num { font-family: var(--font-head); font-weight: 600; font-size: 14px; color: var(--accent); }
 .step h3 { font-size: 20px; }
 .step p { font-size: 15px; }
-.about__copy { flex: 1 1 420px; min-width: 0; }
+.about__copy { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+#about .section-head--row { align-items: flex-start; }
 .section-head--row > .section-head { flex: 1 1 480px; min-width: 0; }
 
 /* Cards */
