@@ -112,6 +112,9 @@ html[data-tone="light"] .rail a[aria-current="true"]::before { background: var(-
 h1, h2, h3, strong { color: var(--ink); }
 h2 { font: 700 clamp(28px, 3vw, 40px)/1.15 var(--font-head); letter-spacing: -.015em; margin-top: 12px; text-wrap: balance; }
 .lead { margin-top: 16px; max-width: 60ch; }
+.about-copy { margin-top: 16px; display: flex; flex-direction: column; gap: 12px; max-width: 64ch; }
+.about-copy .lead { margin-top: 0; }
+.about-copy p:not(.lead) { font-size: 15px; color: var(--muted); }
 .grad { background: linear-gradient(90deg, var(--cyan), #8A6CF8); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* Hero */
