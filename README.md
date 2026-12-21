@@ -49,7 +49,7 @@ One fixed canvas sits behind the page. Scrolling moves a camera down the treatme
 Everything in `[SQUARE BRACKETS]` on the page is waiting on client confirmation (PRD section 04):
 
 - Official phone, WhatsApp, email, office address and enquiry recipient. Contact links are marked with `data-contact="phone|whatsapp|email"` and currently point to `#contact`; replace them with `tel:`, `https://wa.me/` and `mailto:` links.
-- About copy: the About section uses the client's own text (received 21 Dec 2026), adjusted on IDEO's instruction to say "10-year legacy" and Pan-India service (Pan-India is confirmed). The founding year is not shown; confirm the year with the client before adding it.
+- About copy: the About section uses the client's own text (received 21 Dec 2026), adjusted on IDEO's instruction to say a legacy of over 10 years since 2007 and Pan-India service (both confirmed by IDEO on 21 Dec 2026).
 - Catalogue specs: Solar Water Heater warranty and pressure, FRP / bM Wreck claims, RO range (100 to 10,000 LPH), product configurations.
 - Client permissions and logos (Garden Foods, Trivandrum; Park Residency, Aluva) and the updated client list.
 - Eligible 24h cities and final 48h India-wide SLA wording.
