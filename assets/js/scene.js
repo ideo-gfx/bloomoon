@@ -72,7 +72,7 @@
   }
   function dot(x, y, r, fill) { c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fillStyle = fill; c.fill(); }
   function text(str, x, y, size, weight, fill, align, spacing) {
-    c.font = weight + ' ' + size + 'px Inter, system-ui, sans-serif';
+    c.font = weight + ' ' + size + 'px "Space Grotesk", system-ui, sans-serif';
     if ('letterSpacing' in c) c.letterSpacing = (spacing || 0) + 'px';
     c.textAlign = align || 'left'; c.textBaseline = 'middle'; c.fillStyle = fill; c.fillText(str, x, y);
     if ('letterSpacing' in c) c.letterSpacing = '0px';
@@ -582,7 +582,7 @@
     if (document.hidden) return;
     var y = window.pageYOffset;
     camTo = camAt(y);
-    if (reduced || !started) { cam = camTo; started = true; }
+    if (reduced || !started || window.__bloomoonPaused) { cam = camTo; started = true; }
     else {
       cam += (camTo - cam) * (1 - Math.exp(-dt * 6.5));
       if (Math.abs(camTo - cam) < 0.0004) cam = camTo;

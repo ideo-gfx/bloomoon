@@ -68,4 +68,23 @@
       success.hidden = true; form.hidden = false; f('name').focus();
     });
   }
+
+  /* ---------- Pause control for the moving background (WCAG 2.2.2) ---------- */
+  var motion = document.querySelector('[data-motion]');
+  if (motion) {
+    var still = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var setPaused = function (on) {
+      window.__bloomoonPaused = on;
+      document.documentElement.classList.toggle('motion-paused', on);
+      motion.classList.toggle('is-paused', on);
+      var label = on ? 'Play animation' : 'Pause animation';
+      motion.setAttribute('aria-label', label);
+      motion.title = label;
+    };
+    motion.addEventListener('click', function () { setPaused(!window.__bloomoonPaused); });
+    /* With reduced motion on, nothing moves by itself, so there is nothing to pause. */
+    var sync = function () { motion.hidden = !!(still && still.matches); };
+    if (still && still.addEventListener) still.addEventListener('change', sync);
+    sync();
+  }
 })();
