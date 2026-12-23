@@ -1,0 +1,8 @@
+/* Accessibility fixes (WCAG 2.2 AA). Loaded last. */
+.brand { min-height: 44px; }
+.site-footer__col a, .mobile-nav a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
+.site-footer__col { gap: 2px; }
+.text-link { display: inline-flex; align-items: center; min-height: 44px; }
+/* Let the header and hero wrap when the reader uses a large default font size. */
+.site-header__bar, .nav, .header-actions { flex-wrap: wrap; }
+.site-header__bar { height: auto; min-height: 72px; }
