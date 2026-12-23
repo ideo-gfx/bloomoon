@@ -569,7 +569,7 @@
     if (document.hidden) return;
     var y = window.pageYOffset;
     camTo = camAt(y);
-    if (reduced || !started) { cam = camTo; started = true; }
+    if (reduced || !started || window.__bloomoonPaused) { cam = camTo; started = true; }
     else {
       cam += (camTo - cam) * (1 - Math.exp(-dt * 6.5));
       if (Math.abs(camTo - cam) < 0.0004) cam = camTo;

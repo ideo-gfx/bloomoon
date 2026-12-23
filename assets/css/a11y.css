@@ -1,0 +1,22 @@
+/* Accessibility fixes (WCAG 2.2 AA). Loaded last. */
+.brand { min-height: 44px; }
+.site-footer__col a, .mobile-nav a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
+.site-footer__col { gap: 2px; }
+html .btn { height: auto; min-height: 48px; }
+html .btn--sm { height: auto; min-height: 44px; }
+html .menu-toggle { width: 44px; height: 44px; flex: none; }
+.link, .services__cta a, .contact-list a { display: inline-flex; align-items: center; min-height: 44px; }
+.eyebrow, .scroll-cue, .stage-tag, .rail a span, .steps li span:not(.chip-icon), .products span, .projects span { font-size: .8125rem; }
+.rail { gap: 2px; right: 16px; }
+.rail a { width: 24px; height: 24px; }
+.rail a::before { inset: 9px; }
+.rail a[aria-current="true"]::before { inset: 6px; }
+.rail a span { right: 28px; }
+html { scroll-padding-bottom: 80px; }
+.motion-toggle { position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 18; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border-radius: 9999px; border: 1px solid rgba(100, 116, 139, .55); background: rgba(255, 255, 255, .94); color: #0B1430; box-shadow: 0 4px 14px -4px rgba(15, 23, 42, .3); cursor: pointer; }
+.motion-toggle[hidden] { display: none; }
+.motion-toggle .i-play, .motion-toggle.is-paused .i-pause { display: none; }
+.motion-toggle.is-paused .i-play { display: block; }
+html.motion-paused .scroll-cue__line { animation-play-state: paused; }
+.chapter--light .btn--primary { background: linear-gradient(90deg, #3F5FE0, #6348E4); }
+
