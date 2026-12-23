@@ -1,0 +1,72 @@
+/* Meld by IDEO design system (v1.12.6) applied to the parallax site.
+   Type, radii, control sizes, states, elevation, motion and icons follow Meld.
+   Colour stays with this version's approved palette. Loaded after parallax.css and themes.css. */
+:root {
+  --font-head: "Space Grotesk", Arial, sans-serif;
+  --font-body: "Space Grotesk", Arial, sans-serif;
+  --radius-md: 6px; --radius-lg: 8px; --radius-xl: 12px; --radius-2xl: 16px; --radius-full: 9999px;
+  --radius: var(--radius-2xl);
+  --shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, .08), 0 1px 2px -1px rgba(15, 23, 42, .04);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, .08), 0 4px 6px -4px rgba(15, 23, 42, .03);
+  --focus: #315CFF; --danger: #DC2626;
+  --ease: cubic-bezier(.2, 0, 0, 1);
+}
+body { font-size: 0.9375rem; line-height: 1.6; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.icon { flex: none; }
+
+/* Type scale */
+.hero__title { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.1; letter-spacing: -.025em; }
+h2 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
+.hero__lead { font-size: 1.125rem; line-height: 1.75rem; }
+.lead, .about-copy .lead { font-size: 1rem; }
+.eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: .1em; }
+.steps strong, .services strong, .industries strong, .why strong { font-size: 1rem; line-height: 1.375rem; font-weight: 600; }
+.steps p, .services p, .industries p, .why p { font-size: 0.8125rem; line-height: 1.25rem; letter-spacing: .01em; }
+
+/* Button: LG 48, SM 32-40, radius 8 */
+.btn { height: 48px; padding: 0 20px; border-radius: var(--radius-lg); font-size: 0.875rem; font-weight: 600; letter-spacing: .01em; transition: background-color .15s var(--ease), border-color .15s var(--ease), box-shadow .15s var(--ease), filter .15s var(--ease); }
+.btn--sm { height: 40px; padding: 0 16px; }
+.btn:hover, html[data-light] .btn--primary:hover { transform: none; box-shadow: var(--shadow-lg); }
+.btn--primary:hover { filter: brightness(.93); }
+.btn:active { filter: brightness(.86); }
+.menu-toggle { width: 40px; height: 40px; border-radius: var(--radius-lg); }
+.link, .services__cta a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+
+/* Containers: cards radius 12, subtle border, small shadow */
+.panel { border-radius: var(--radius-2xl); }
+.steps li, .services li, .industries li, .why li, .quotes figure, .products li, .projects li { border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); transition: border-color .2s var(--ease), box-shadow .2s var(--ease), opacity .7s ease, transform .7s ease; }
+.services li:hover, .industries li:hover, .why li:hover, .products li:hover, .projects li:hover { border-color: var(--accent); box-shadow: var(--shadow-lg); }
+.logos li { border-radius: var(--radius-lg); }
+.steps li::before { display: none; }
+
+/* Icon container on cards */
+.chip-icon { display: inline-flex !important; align-items: center; justify-content: center; width: 36px; height: 36px; margin: 0 0 12px !important; padding: 0 !important; border-radius: var(--radius-lg); color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.steps li > span:first-child:not(.chip-icon) { margin-bottom: 10px; }
+.ticks li::before { display: none; }
+.ticks li { gap: 6px; }
+.ticks .icon { color: var(--good); }
+
+/* Badge */
+.stage-tag { border-radius: var(--radius-full); padding: 6px 12px; font-size: 0.75rem; font-weight: 600; letter-spacing: .02em; }
+
+/* Form field: MD control, radius 6 */
+.field label { font-size: 0.8125rem; font-weight: 600; }
+.field input, .field select, .field textarea { min-height: 44px; border-radius: var(--radius-md); border-color: #D4D4D0; font-size: 0.9375rem; }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: #B0B0AA; }
+html .field input:focus, html .field select:focus, html .field textarea:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+.field [aria-invalid="true"] { border: 1.5px solid var(--danger); }
+.field__error { color: var(--danger); font-size: 0.8125rem; }
+.contact-list .icon { color: var(--accent); }
+.form-success .icon { color: var(--good); }
+
+@media (prefers-reduced-motion: reduce) { .btn, .steps li, .services li, .industries li, .why li, .products li, .projects li { transition: none; } }
+@media (max-width: 560px) { .btn--sm { height: 38px; padding: 0 12px; font-size: 0.8125rem; } .menu-toggle { width: 38px; height: 38px; } }
+
+/* Fix: on phones the base stylesheet forced near-black panels onto the lighter colour versions. */
+@media (max-width: 900px) {
+  html[data-light] .panel { --panel: rgba(255, 255, 255, .94); }
+  html[data-theme="dusk"] .chapter:not(.chapter--light) .panel { --panel: rgba(44, 58, 88, .92); }
+}
+.chip-icon { width: 32px; height: 32px; margin-bottom: 8px !important; }
+.ticks .icon { stroke-width: 1.75; }
