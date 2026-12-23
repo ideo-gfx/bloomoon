@@ -23,8 +23,21 @@
   var INK = [200, 222, 245];
 
   /* ---------- colours ---------- */
-  var CY = [72, 216, 228], BL = [72, 108, 240], VI = [124, 96, 246], GR = [72, 228, 96];
-  var INK_D = [200, 222, 245], INK_L = [11, 20, 48];
+  /* colours can be themed by setting window.BLOOMOON_THEME before this script; defaults are the brand night look */
+  var T = window.BLOOMOON_THEME || {};
+  function tv(k, d) { return T[k] !== undefined ? T[k] : d; }
+  function rgb(k) { return 'rgb(' + k[0] + ',' + k[1] + ',' + k[2] + ')'; }
+  var CY = tv('cy', [72, 216, 228]), BL = tv('bl', [72, 108, 240]), VI = tv('vi', [124, 96, 246]), GR = tv('gr', [72, 228, 96]);
+  var INK_D = tv('ink0', [200, 222, 245]), INK_L = tv('ink1', [11, 20, 48]);
+  var G0 = tv('glass0', [13, 21, 40]), G1 = tv('glass1', [255, 255, 255]), TU0 = tv('tube0', [10, 16, 30]), TU1 = tv('tube1', [255, 255, 255]);
+  var BG0 = tv('bg0', [[4, 6, 11], [9, 16, 34]]), BG1 = tv('bg1', [[230, 244, 251], [255, 255, 255]]);
+  var ACC1 = tv('acc1', [58, 86, 216]), GOOD1 = tv('good1', [23, 138, 58]);
+  var C = {
+    far: tv('far', [13, 22, 44]), mid: tv('mid', [9, 15, 31]), bldg: tv('bldg', [10, 17, 33]), parapet: tv('parapet', [17, 29, 54]),
+    heat: tv('heat', [22, 38, 70]), box: tv('box', [14, 24, 46]), tank: tv('tank', [[20, 34, 64], [27, 46, 84], [15, 26, 50]]), tankTop: tv('tankTop', [30, 52, 94]),
+    moon: tv('moon', [[214, 244, 255], [120, 196, 248], [72, 108, 240]]), star: tv('star', 1), glow: tv('glow', 1),
+    carbonBed: tv('carbonBed', [6, 9, 16]), granule: tv('granule', [52, 60, 82]), win: tv('win', 0.07)
+  };
   /* water colour leaving each stage: murky at the source, clear at the tap */
   var WATER = [[146, 132, 104], [146, 132, 104], [128, 146, 122], [98, 168, 190], [72, 204, 228], [72, 216, 236], [60, 176, 232], [60, 176, 232]];
   var KIND = {
@@ -45,9 +58,9 @@
   function mix(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
   function col(k, a) { return 'rgba(' + (k[0] | 0) + ',' + (k[1] | 0) + ',' + (k[2] | 0) + ',' + a + ')'; }
   function ink(a) { return col(INK, a); }
-  function glass() { return col(mix([13, 21, 40], [255, 255, 255], L), 0.94); }
-  function accent() { return mix(CY, [58, 86, 216], L); }
-  function good() { return mix(GR, [23, 138, 58], L); }
+  function glass() { return col(mix(G0, G1, L), 0.94); }
+  function accent() { return mix(CY, ACC1, L); }
+  function good() { return mix(GR, GOOD1, L); }
   function yo(i) { return narrow && i === 0 ? H * 0.3 : 0; }
   function dirOut(i) { return narrow ? 1 : (xs[i] > W / 2 ? 1 : -1); }
 
@@ -104,7 +117,7 @@
 
   /* ---------- background layers ---------- */
   function glows(camY) {
-    var k = 1 - L * 0.45;
+    var k = (1 - L * 0.45) * C.glow;
     var spots = [[0.12, 0.25, VI, 0.20], [0.9, 0.7, CY, 0.13], [0.55, 1.25, BL, 0.16]];
     for (var i = 0; i < spots.length; i++) {
       var sp = spots[i], span = H * 1.9;
@@ -119,33 +132,33 @@
     if (a <= 0) return;
     c.globalAlpha = a;
     var i, x, y;
-    for (i = 0; i < 80; i++) {
+    for (i = 0; i < 80 * C.star; i++) {
       x = rnd(i) * W + px * 3; y = rnd(i + 200) * H * 0.85 - camY * 0.06;
       dot(x, y, 0.6 + rnd(i + 400) * 1.1, col(INK_D, 0.25 + 0.3 * (0.5 + 0.5 * Math.sin(time * (0.6 + rnd(i + 5)) + i))));
     }
     /* the blue moon */
     var mr = (narrow ? 38 : 62) * u, mx = xs[0] + (narrow ? 128 : 170) * u + px * 5, my = (narrow ? H / 2 + yo(0) - 170 * u : H * 0.24) - camY * 0.14 + py * 3;
     var g = c.createRadialGradient(mx, my, mr * 0.6, mx, my, mr * 4.2);
-    g.addColorStop(0, col(BL, 0.3)); g.addColorStop(1, col(BL, 0));
+    g.addColorStop(0, col(C.moon[2], 0.3)); g.addColorStop(1, col(C.moon[2], 0));
     c.fillStyle = g; c.fillRect(mx - mr * 4.2, my - mr * 4.2, mr * 8.4, mr * 8.4);
     g = c.createRadialGradient(mx - mr * 0.35, my - mr * 0.35, mr * 0.1, mx, my, mr);
-    g.addColorStop(0, 'rgba(214,244,255,1)'); g.addColorStop(0.55, 'rgba(120,196,248,1)'); g.addColorStop(1, 'rgba(72,108,240,1)');
+    g.addColorStop(0, rgb(C.moon[0])); g.addColorStop(0.55, rgb(C.moon[1])); g.addColorStop(1, rgb(C.moon[2]));
     dot(mx, my, mr, g);
-    dot(mx + mr * 0.3, my + mr * 0.25, mr * 0.16, 'rgba(72,108,240,0.22)');
-    dot(mx - mr * 0.2, my + mr * 0.45, mr * 0.09, 'rgba(72,108,240,0.2)');
-    dot(mx + mr * 0.05, my - mr * 0.35, mr * 0.11, 'rgba(72,108,240,0.16)');
+    dot(mx + mr * 0.3, my + mr * 0.25, mr * 0.16, col(C.moon[2], 0.22));
+    dot(mx - mr * 0.2, my + mr * 0.45, mr * 0.09, col(C.moon[2], 0.2));
+    dot(mx + mr * 0.05, my - mr * 0.35, mr * 0.11, col(C.moon[2], 0.16));
     /* skyline, two depths */
     var base = H * 0.5 + yo(0), bw, bh, n;
     n = Math.ceil(W / 90) + 2;
     for (i = 0; i < n; i++) {
       bw = 70 + rnd(i + 30) * 50; bh = (70 + rnd(i + 60) * 190) * u; x = i * 90 - 40 + px * 4; y = base + 150 * u - bh - camY * 0.3;
-      c.fillStyle = 'rgb(13,22,44)'; c.fillRect(x, y, bw, H * 3);
+      c.fillStyle = rgb(C.far); c.fillRect(x, y, bw, H * 3);
       c.fillStyle = col(BL, 0.25); c.fillRect(x, y, bw, 1);
     }
     n = Math.ceil(W / 150) + 2;
     for (i = 0; i < n; i++) {
       bw = 110 + rnd(i + 90) * 60; bh = (20 + rnd(i + 120) * 170) * u; x = i * 150 - 60 + px * 7; y = base + 210 * u - bh - camY * 0.55;
-      c.fillStyle = 'rgb(9,15,31)'; c.fillRect(x, y, bw, H * 3);
+      c.fillStyle = rgb(C.mid); c.fillRect(x, y, bw, H * 3);
       c.fillStyle = col(CY, 0.18); c.fillRect(x, y, bw, 1);
       for (var r = 0; r < 7; r++) for (var k = 0; k < 4; k++) {
         if (rnd(i * 31 + r * 7 + k) > 0.55) continue;
@@ -228,7 +241,7 @@
 
   /* ---------- the pipe between stages ---------- */
   function pipes() {
-    var tube = col(mix([10, 16, 30], [255, 255, 255], L), 1);
+    var tube = col(mix(TU0, TU1, L), 1);
     for (var i = 0; i < N - 1; i++) {
       if (Math.abs(i + 0.5 - cam) > 1.7) continue;
       var x0 = xs[i], y0 = i * S + yo(i) + EXT[i].b * u, x1 = xs[i + 1], y1 = (i + 1) * S + yo(i + 1) - EXT[i + 1].t * u;
@@ -256,7 +269,7 @@
     var x = xs[0], y = yo(0), bw = (narrow ? 300 : 380) * u, roof = y + 50 * u, slab = 0.5 * S - 52 * u, i, k;
     c.globalAlpha = a;
     /* building */
-    c.fillStyle = 'rgb(10,17,33)'; c.fillRect(x - bw / 2, roof, bw, slab - roof);
+    c.fillStyle = rgb(C.bldg); c.fillRect(x - bw / 2, roof, bw, slab - roof);
     c.strokeStyle = ink(0.32); c.lineWidth = 1.3; c.strokeRect(x - bw / 2, roof, bw, slab - roof);
     var cols = 6, ww = 30 * u, wh = 40 * u, gx = (bw - 56 * u - cols * ww) / (cols - 1);
     for (i = 0; i < 12; i++) {
@@ -264,24 +277,24 @@
       if (wy + wh > slab - 24 * u) break;
       for (k = 0; k < cols; k++) {
         var lit = rnd(i * 13 + k * 7 + 5) > 0.6;
-        c.fillStyle = lit ? col(rnd(i + k * 3) > 0.7 ? VI : CY, 0.2 + 0.1 * Math.sin(time * 0.7 + i * 2 + k)) : col(INK_D, 0.07);
+        c.fillStyle = lit ? col(rnd(i + k * 3) > 0.7 ? VI : CY, 0.2 + 0.1 * Math.sin(time * 0.7 + i * 2 + k)) : col(INK_D, C.win);
         c.fillRect(x - bw / 2 + 28 * u + k * (ww + gx), wy, ww, wh);
       }
     }
     /* parapet */
-    c.fillStyle = 'rgb(17,29,54)'; c.fillRect(x - bw / 2 - 10 * u, roof - 9 * u, bw + 20 * u, 11 * u);
+    c.fillStyle = rgb(C.parapet); c.fillRect(x - bw / 2 - 10 * u, roof - 9 * u, bw + 20 * u, 11 * u);
     c.strokeRect(x - bw / 2 - 10 * u, roof - 9 * u, bw + 20 * u, 11 * u);
     /* solar water heater */
     var sx = x - bw / 2 + 34 * u, syy = roof - 9 * u;
     c.fillStyle = col(BL, 0.3); c.strokeStyle = ink(0.5);
     c.beginPath(); c.moveTo(sx, syy); c.lineTo(sx + 40 * u, syy - 36 * u); c.lineTo(sx + 96 * u, syy - 36 * u); c.lineTo(sx + 56 * u, syy); c.closePath(); c.fill(); c.stroke();
     c.beginPath(); c.moveTo(sx + 19 * u, syy); c.lineTo(sx + 59 * u, syy - 36 * u); c.moveTo(sx + 38 * u, syy); c.lineTo(sx + 78 * u, syy - 36 * u); c.stroke();
-    rr(sx + 34 * u, syy - 50 * u, 70 * u, 15 * u, 7 * u); c.fillStyle = 'rgb(22,38,70)'; c.fill(); c.stroke();
+    rr(sx + 34 * u, syy - 50 * u, 70 * u, 15 * u, 7 * u); c.fillStyle = rgb(C.heat); c.fill(); c.stroke();
     /* stair room */
-    c.fillStyle = 'rgb(14,24,46)'; c.fillRect(x + bw / 2 - 86 * u, syy - 46 * u, 56 * u, 46 * u); c.strokeRect(x + bw / 2 - 86 * u, syy - 46 * u, 56 * u, 46 * u);
+    c.fillStyle = rgb(C.box); c.fillRect(x + bw / 2 - 86 * u, syy - 46 * u, 56 * u, 46 * u); c.strokeRect(x + bw / 2 - 86 * u, syy - 46 * u, 56 * u, 46 * u);
     c.fillStyle = col(CY, 0.2); c.fillRect(x + bw / 2 - 68 * u, syy - 30 * u, 18 * u, 30 * u);
     /* plant-room slab across the page */
-    c.fillStyle = 'rgb(14,24,46)'; c.fillRect(-60, slab, W + 120, 16 * u);
+    c.fillStyle = rgb(C.box); c.fillRect(-60, slab, W + 120, 16 * u);
     c.strokeStyle = ink(0.3); c.beginPath(); c.moveTo(-60, slab); c.lineTo(W + 60, slab); c.moveTo(-60, slab + 16 * u); c.lineTo(W + 60, slab + 16 * u); c.stroke();
     c.strokeStyle = ink(0.12); c.beginPath();
     for (i = -60; i < W + 60; i += 18) { c.moveTo(i, slab + 16 * u); c.lineTo(i + 10 * u, slab); }
@@ -299,11 +312,11 @@
     /* body */
     c.beginPath(); c.moveTo(x - tw / 2, ty); c.lineTo(x - tw / 2, ty + th); c.ellipse(x, ty + th, tw / 2, ry, 0, Math.PI, 0, true); c.lineTo(x + tw / 2, ty); c.closePath();
     var g = c.createLinearGradient(x - tw / 2, 0, x + tw / 2, 0);
-    g.addColorStop(0, 'rgb(20,34,64)'); g.addColorStop(0.5, 'rgb(27,46,84)'); g.addColorStop(1, 'rgb(15,26,50)');
+    g.addColorStop(0, rgb(C.tank[0])); g.addColorStop(0.5, rgb(C.tank[1])); g.addColorStop(1, rgb(C.tank[2]));
     c.fillStyle = g; c.fill(); c.strokeStyle = ink(0.7); c.stroke();
     c.strokeStyle = ink(0.22); c.lineWidth = 1.2;
     for (i = 1; i < 4; i++) { c.beginPath(); c.ellipse(x, ty + th * i / 4, tw / 2, ry, 0, 0, Math.PI); c.stroke(); }
-    c.beginPath(); c.ellipse(x, ty, tw / 2, ry, 0, 0, 6.2832); c.fillStyle = 'rgb(30,52,94)'; c.fill(); c.strokeStyle = ink(0.7); c.lineWidth = 1.6; c.stroke();
+    c.beginPath(); c.ellipse(x, ty, tw / 2, ry, 0, 0, 6.2832); c.fillStyle = rgb(C.tankTop); c.fill(); c.strokeStyle = ink(0.7); c.lineWidth = 1.6; c.stroke();
     c.beginPath(); c.ellipse(x, ty, tw * 0.17, ry * 0.36, 0, 0, 6.2832); c.strokeStyle = ink(0.5); c.stroke();
     /* pulsing source marker */
     var p = fr(time * 0.45);
@@ -365,11 +378,11 @@
   function st3(x, y, p) {
     var w = 200 * u, h = 400 * u, top = y - 96 * u, bot = y + 140 * u, i;
     capsule(x, y, w, h, WATER[2], WATER[3]);
-    c.fillStyle = 'rgba(6,9,16,0.5)'; c.fillRect(x - w / 2, top, w, bot - top);
+    c.fillStyle = col(C.carbonBed, 0.5); c.fillRect(x - w / 2, top, w, bot - top);
     for (i = 0; i < 170; i++) {
       var gx = x + (rnd(i + 1300) - 0.5) * w, gy = top + 6 * u + rnd(i + 1400) * (bot - top - 12 * u), gr = (2.6 + rnd(i + 1500) * 2.6) * u;
       c.beginPath(); c.moveTo(gx - gr, gy); c.lineTo(gx - gr * 0.3, gy - gr); c.lineTo(gx + gr, gy - gr * 0.4); c.lineTo(gx + gr * 0.6, gy + gr); c.lineTo(gx - gr * 0.5, gy + gr * 0.8); c.closePath();
-      c.fillStyle = 'rgb(52,60,82)'; c.fill(); c.strokeStyle = 'rgba(200,222,245,0.2)'; c.lineWidth = 0.8; c.stroke();
+      c.fillStyle = rgb(C.granule); c.fill(); c.strokeStyle = 'rgba(200,222,245,0.2)'; c.lineWidth = 0.8; c.stroke();
     }
     /* adsorption front moves down with the scroll */
     var fy = top + (bot - top) * (0.1 + 0.8 * p);
@@ -387,7 +400,7 @@
     /* reject line to drain */
     var ry = top - 34 * u, rx0 = x + d * w / 2, rx1 = x + d * (w / 2 + 96 * u);
     c.strokeStyle = ink(0.5); c.lineWidth = 11 * u; c.beginPath(); c.moveTo(rx0, ry); c.lineTo(rx1, ry); c.stroke();
-    c.strokeStyle = col(mix([10, 16, 30], [255, 255, 255], L), 1); c.lineWidth = 8.5 * u; c.beginPath(); c.moveTo(rx0, ry); c.lineTo(rx1, ry); c.stroke();
+    c.strokeStyle = col(mix(TU0, TU1, L), 1); c.lineWidth = 8.5 * u; c.beginPath(); c.moveTo(rx0, ry); c.lineTo(rx1, ry); c.stroke();
     for (i = 0; i < 5; i++) { var rp = fr(time * 0.35 + i / 5); c.globalAlpha = 1 - rp; c.fillStyle = col(KIND.C.c, 0.95); c.fillRect(rx0 + d * rp * 90 * u - 2 * u, ry - 2 * u + Math.sin(i * 2.1) * 1.5 * u, 4 * u, 4 * u); }
     c.globalAlpha = 1;
     text('REJECT TO DRAIN', (rx0 + rx1) / 2 + d * 14 * u, ry - 16 * u, Math.max(10, 10.5 * u), 600, ink(0.72), 'center', 1.2);
@@ -482,7 +495,7 @@
     c.fillStyle = col(wat, 0.85); c.fillRect(x - 3.5 * u + Math.sin(time * 7) * 0.6, topY + 48 * u, 7 * u, yw - (topY + 48 * u) + 4 * u);
     c.save();
     c.beginPath(); c.moveTo(x - wt / 2, gt); c.lineTo(x + wt / 2, gt); c.lineTo(x + wb / 2, gb); c.lineTo(x - wb / 2, gb); c.closePath(); c.clip();
-    c.fillStyle = col(mix([13, 21, 40], [255, 255, 255], L), 0.55); c.fillRect(x - wt / 2, gt, wt, gb - gt);
+    c.fillStyle = col(mix(G0, G1, L), 0.55); c.fillRect(x - wt / 2, gt, wt, gb - gt);
     var g = c.createLinearGradient(0, yw, 0, gb);
     g.addColorStop(0, col(wat, 0.6)); g.addColorStop(1, col(BL, 0.55));
     c.fillStyle = g; c.beginPath(); c.moveTo(x - wt / 2, gb);
@@ -511,8 +524,8 @@
     L = sm(5.36, 5.8, cam);
     INK = mix(INK_D, INK_L, L);
     var camY = cam * S, g = c.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, col(mix([4, 6, 11], [230, 244, 251], L), 1));
-    g.addColorStop(1, col(mix([9, 16, 34], [255, 255, 255], L), 1));
+    g.addColorStop(0, col(mix(BG0[0], BG1[0], L), 1));
+    g.addColorStop(1, col(mix(BG0[1], BG1[1], L), 1));
     c.fillStyle = g; c.fillRect(0, 0, W, H);
     glows(camY); sky(camY); grid(camY);
     bubbles(camY, 0.45, 44, 2000, 2, 8, 0.2);
@@ -545,7 +558,7 @@
   function chrome(y) {
     var max = Math.max(1, document.documentElement.scrollHeight - H);
     if (bar) bar.style.transform = 'scaleX(' + clamp(y / max, 0, 1).toFixed(4) + ')';
-    var tone = L > 0.5 ? 'light' : 'dark';
+    var tone = (L > 0.5 || T.tone === 'light') ? 'light' : 'dark';
     if (tone !== lastTone) { lastTone = tone; root.setAttribute('data-tone', tone); }
     var st = Math.round(camTo);
     if (st !== lastStage) {

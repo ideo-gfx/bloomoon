@@ -1,6 +1,8 @@
 # blooMoon water tec website
 
-Single-page corporate homepage for blooMoon water tec, built from PRD v1.0 (18 Dec 2026). Two versions are kept for the client demo: `main` is the corporate layout with the looping hero animation, and this branch (`parallax`) is the scroll-driven version in the brand colours. It is a static site: plain HTML, CSS and JavaScript with no build step.
+Single-page corporate homepage for blooMoon water tec, built from PRD v1.0 (18 Dec 2026). This branch (`v4`) is the parallax version in the Soft dusk colours: same flow and layout as `parallax`, lighter palette. Colours live in `assets/js/themes.js` (scene) and `assets/css/themes.css` (page); the branch default is set by `DEFAULT` in `themes.js`.
+
+Two versions are kept for the client demo: `main` is the corporate layout with the looping hero animation, and this branch (`parallax`) is the scroll-driven version in the brand colours. It is a static site: plain HTML, CSS and JavaScript with no build step.
 
 ## Run it
 
